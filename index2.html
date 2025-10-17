@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>for tine 💗</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+    :root{
+        --bg-pink: #ffdfea; /* soft pantone-like pink */
+        --card: #fff7fb;
+        --accent: #ff7aa2;
+        --accent-dark: #c2185b;
+        --muted: #7a4a5d;
+    }
+    html,body{height:100%;margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--muted);background:var(--bg-pink);-webkit-font-smoothing:antialiased;}
+    *{box-sizing:border-box}
+
+/* --- Center layout --- */
+    .page-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+
+/* --- INTRO --- */
+    .intro {
+        width:100%;max-width:920px;border-radius:20px;padding:44px;background:linear-gradient(180deg,#fff0f6 0%, #fff7fb 100%);box-shadow:0 18px 50px rgba(11,18,32,0.12);position:relative;overflow:hidden;text-align:center;
+    }
+
+    /* sparkles layer */
+    .sparkle {
+        position:absolute;pointer-events:none;inset:0;
+        background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+                                            radial-gradient(circle at 80% 40%, rgba(255,255,255,0.85) 0 2px, transparent 3px),
+                                            radial-gradient(circle at 40% 75%, rgba(255,255,255,0.8) 0 1.8px, transparent 2.8px);
+        background-size: 1200px 1200px;
+        animation: twinkle 4s linear infinite;
+        mix-blend-mode: screen;
+        opacity:0.9;
+    }
+    @keyframes twinkle {
+        0%{transform:translateY(0) rotate(0deg) scale(1);opacity:.9}
+        50%{transform:translateY(-6px) rotate(6deg) scale(1.02); opacity:0.95}
+        100%{transform:translateY(0) rotate(0deg) scale(1);opacity:.9}
+    }
+
+    .intro h1{
+        margin:14px 0 6px;
+        font-family:'Great Vibes', cursive;
+        font-size:64px;
+        color:var(--accent-dark);
+        text-shadow:0 6px 18px rgba(194,56,99,0.12), 0 1px 0 rgba(255,255,255,0.4);
+        filter:drop-shadow(0 6px 18px rgba(197,55,99,0.12));
+        letter-spacing:1px;
+        /* glow */
+        text-shadow: 0 0 18px rgba(255,120,160,0.25), 0 6px 18px rgba(194,56,99,0.08);
+    }
+    .intro p{margin:0 0 20px;color:#9b5970;font-size:16px}
+
+    .enter-btn{
+        appearance:none;border:0;padding:12px 26px;border-radius:28px;background:linear-gradient(90deg,var(--accent),#ffb86b);color:white;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(197,55,99,0.12);transition:all .28s ease;
+    }
+    .enter-btn:hover{transform:translateY(-4px);filter:saturate(1.05)}
+
+/* subtle footer note on intro */
+    .intro .hint{margin-top:14px;color:#a46a80;font-size:13px}
+
+/* --- APP (hidden until enter) --- */
+    .app {
+        width:100%;max-width:920px;border-radius:16px;padding:20px;background:linear-gradient(180deg,#fff 0%, #fffafc 100%);box-shadow:0 14px 40px rgba(11,18,32,0.08);display:none;flex-direction:column;position:relative;
+    }
+
+    /* nav buttons */
+    .tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+    .tab-btn{
+        border:0;padding:10px 18px;border-radius:14px;background:linear-gradient(180deg,#fff0f6 0%, #ffe6f2 100%);color:var(--accent-dark);font-weight:600;cursor:pointer;border:1px solid rgba(197,55,99,0.08);
+        box-shadow:0 6px 18px rgba(255,160,190,0.08);
+        transition:all .25s ease;
+    }
+    .tab-btn:hover{transform:translateY(-3px)}
+    .tab-btn.active{background:linear-gradient(90deg,#ff9ab8,#ff7aa2);color:white;box-shadow:0 12px 32px rgba(197,55,99,0.12);}
+
+    /* section area */
+    .section{display:none;opacity:0;transform:translateY(6px);transition:all .36s ease}
+    .section.show{display:block;opacity:1;transform:translateY(0)}
+
+    .poem-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(11,18,32,0.06);white-space:pre-wrap;color:#5e3c46;line-height:1.55;font-size:16px}
+
+    /* music card (cube icon + info) */
+    .music-card{
+        display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;padding:18px;border-radius:14px;background:linear-gradient(180deg,#fff6fb,#fff0f6);
+        box-shadow:0 10px 28px rgba(250,150,185,0.08);
+    }
+    .cube{
+        width:78px;height:78px;border-radius:18px;background:linear-gradient(145deg,#ff9cc4,#ff80b0);display:flex;align-items:center;justify-content:center;box-shadow:inset 4px 4px 10px rgba(255,130,160,0.35), inset -4px -4px 10px rgba(255,190,210,0.45);
+        flex-shrink:0;
+    }
+    .note{font-size:36px;color:#a8124b} /* dark pink note */
+    .music-info h4{margin:0;font-size:18px;color:#9d4064}
+    .music-info p{margin:4px 0 8px;color:#b65b7d}
+    .play-wrap{width:100%;max-width:640px;margin-top:6px}
+
+/* photo */
+    .photo-wrap{display:flex;align-items:center;justify-content:center;padding:8px}
+    .photo-wrap img{width:92%;max-width:420px;border-radius:18px;box-shadow:0 8px 28px rgba(255,140,170,0.12);display:block}
+
+/* small footer */
+    .small-note{text-align:center;color:#a97a8b;font-size:13px;margin-top:14px}
+
+/* close button */
+    .close-btn {
+        position:absolute;
+        top:18px;
+        right:22px;
+        background:linear-gradient(90deg,#ff9ab8,#ff7aa2);
+        border:none;
+        color:white;
+        font-weight:700;
+        font-size:18px;
+        border-radius:50%;
+        width:38px;
+        height:38px;
+        cursor:pointer;
+        box-shadow:0 6px 14px rgba(197,55,99,0.18);
+        transition:all .25s ease;
+    }
+    .close-btn:hover{
+        transform:scale(1.1);
+        background:linear-gradient(90deg,#ffb6c9,#ff8fb2);
+    }
+
+    @media(max-width:640px){
+        .intro h1{font-size:44px}
+        .enter-btn{width:86%}
+        .music-card{padding:14px}
+    }
+        /* close button design */
+.close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: linear-gradient(180deg, #ffe0ec, #ffb3c6);
+    color: #a8124b;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 140, 170, 0.2);
+    transition: all 0.3s ease;
+}
+.close-btn:hover {
+    transform: scale(1.1);
+    background: linear-gradient(180deg, #ffb3c6, #ff8fb3);
+    box-shadow: 0 6px 14px rgba(255, 120, 150, 0.3);
+}
+
+</style>
+</head>
+<body>
+    <div class="page-wrap">
+
+        <!-- INTRO -->
+        <div class="intro" id="introCard" role="dialog" aria-label="intro">
+            <div class="sparkle" aria-hidden="true"></div>
+
+            <h1>I love you</h1>
+            <p class="hint">words can't express how thankful i am to have u.</p>
+            <button class="enter-btn" id="enterBtn">Enter</button>
+            <div class="small-note">For Christine 💖</div>
+        </div>
+
+        <!-- APP (hidden until Enter clicked) -->
+        <div class="app" id="app" role="application" aria-hidden="true">
+            <button class="close-btn" id="closeBtn" aria-label="close">✕</button>
+
+            <div class="tabs" role="tablist" aria-label="sections">
+                <button class="tab-btn active" data-target="poem" type="button">Poem</button>
+                <button class="tab-btn" data-target="music" type="button">Music</button>
+                <button class="tab-btn" data-target="photo" type="button">Photo</button>
+            </div>
+
+            <!-- POEM -->
+            <div id="poem" class="section show" role="tabpanel">
+                <div class="poem-card" id="poemCard">
+it was august 24 (2025) at 6:16 pm when we started talking
+but i liked u before we even started talking.
+
+started being mindful in everything i say,
+because i care about u in every single way.
+u're embedded in my brain, think about u every day
+my soul recognized urs before i even say hey.
+
+spend my days, nights and even dawns trying to be better for u
+not promising but trying, painting my bads in a softer hue.
+
+the star that u came from celebrates,
+knowing it formed a soul that a lot craves.
+
+like the A4 paper, blank and white,
+just wait for me to fill it with my love. ur the ink, i'll write.
+
+it’s good that ur serene,
+because ur name is christine.
+                </div>
+            </div>
+
+            <!-- MUSIC -->
+            <div id="music" class="section" role="tabpanel">
+                <div class="music-card">
+                    <div class="cube" aria-hidden="true"><div class="note">🎵</div></div>
+                    <div class="music-info">
+                        <h4>14 — Silent Sanctuary</h4>
+                        <p>click play to listen (player below)</p>
+                        <div class="play-wrap">
+                            <iframe id="ytplayer"
+                                width="100%" height="180"
+                                src="https://www.youtube.com/embed/3MFMBC2P8Oc?rel=0&modestbranding=1"
+                                title="14 — Silent Sanctuary" frameborder="0"
+                                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHOTO -->
+            <div id="photo" class="section" role="tabpanel">
+                <div class="photo-wrap">
+                    <img src="https://scontent.fmnl33-6.fna.fbcdn.net/v/t1.15752-9/565013080_746034998454210_6015934498759528052_n.png?_nc_cat=109&ccb=1-7&_nc_sid=0024fc&_nc_ohc=nUPzOizptoUQ7kNvwFXYkRs&_nc_oc=AdmO7-DhqW2NJxR9laX1fzbUNFIvrGlEwbGbEOZIjGUCX2D44DYyVoM2urWDiJQBdHk&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fmnl33-6.fna&oh=03_Q7cD3gGTUt5iAaAZRvdPqG1o59qWEdVWBPAWVNu42crkmIv6KA&oe=6919C246"
+alt="Christine Photo" class="photo-img" />"
+                </div>
+            </div>
+
+            <div class="small-note">For Christine 💖</div>
+        </div>
+    </div>
+
+<script>
+    const enterBtn = document.getElementById('enterBtn');
+    const introCard = document.getElementById('introCard');
+    const app = document.getElementById('app');
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+    const sections = Array.from(document.querySelectorAll('.section'));
+
+    enterBtn.addEventListener('click', () => {
+        introCard.style.transition = 'opacity .45s ease, transform .45s ease';
+        introCard.style.opacity = 0;
+        introCard.style.transform = 'scale(.99) translateY(-6px)';
+        setTimeout(() => { introCard.style.display = 'none'; app.style.display = 'flex'; app.setAttribute('aria-hidden','false'); }, 480);
+    });
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const target = btn.getAttribute('data-target');
+            sections.forEach(sec => sec.classList.toggle('show', sec.id === target));
+
+            if (target !== 'music') {
+                const p = document.getElementById('ytplayer');
+                if (p) p.src = p.src;
+            }
+        });
+    });
+
+    document.querySelector('.tab-btn[data-target="poem"]').click();
+
+    // ✕ Close button to return to intro
+    const closeBtn = document.getElementById('closeBtn');
+    closeBtn.addEventListener('click', () => {
+        app.style.display = 'none';
+        introCard.style.display = 'block';
+        introCard.style.opacity = 1;
+        introCard.style.transform = 'scale(1) translateY(0)';
+    });
+</script>
+</body>
+</html>
